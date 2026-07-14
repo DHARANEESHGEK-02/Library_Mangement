@@ -1,0 +1,18 @@
+{% extends "library/base.html" %}
+{% block title %}Issue Book{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:550px;margin:auto;">
+    <h4 class="mb-3"><i class="fa-solid fa-right-to-bracket"></i> Issue a Book</h4>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-brand">Issue Book</button>
+    </form>
+</div>
+{% endblock %}

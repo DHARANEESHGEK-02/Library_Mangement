@@ -1,0 +1,106 @@
+{% extends "library/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4"><i class="fa-solid fa-chart-line"></i> Admin Dashboard</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card" style="background:#3b4d8b;">
+            <div class="fs-2 fw-bold">{{ total_books }}</div>
+            <div>Book Titles ({{ total_copies }} copies)</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background:#2e7d32;">
+            <div class="fs-2 fw-bold">{{ total_members }}</div>
+            <div>Members ({{ active_members }} active)</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background:#1565c0;">
+            <div class="fs-2 fw-bold">{{ active_loans_count }}</div>
+            <div>Books on Loan</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="background:#c62828;">
+            <div class="fs-2 fw-bold">{{ overdue_count }}</div>
+            <div>Overdue Loans</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h6 class="text-muted">FINES COLLECTED</h6>
+            <div class="fs-3 fw-bold text-success">₹{{ total_fines_collected }}</div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h6 class="text-muted">FINES PENDING</h6>
+            <div class="fs-3 fw-bold text-danger">₹{{ total_fines_pending }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5 class="mb-3">Overdue Loans</h5>
+            <table class="table table-sm">
+                <thead><tr><th>Book</th><th>Member</th><th>Days</th></tr></thead>
+                <tbody>
+                {% for t in overdue_loans %}
+                    <tr>
+                        <td>{{ t.book.title }}</td>
+                        <td>{{ t.member.name }}</td>
+                        <td><span class="badge badge-overdue">{{ t.days_overdue }}d</span></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="3" class="text-muted">No overdue loans. 🎉</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5 class="mb-3">Most Issued Books</h5>
+            <table class="table table-sm">
+                <thead><tr><th>Book</th><th>Times Issued</th></tr></thead>
+                <tbody>
+                {% for b in top_books %}
+                    <tr><td>{{ b.book__title }}</td><td>{{ b.times_issued }}</td></tr>
+                {% empty %}
+                    <tr><td colspan="2" class="text-muted">No data yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4 mt-3">
+    <h5 class="mb-3">Recent Transactions</h5>
+    <table class="table table-sm">
+        <thead><tr><th>Book</th><th>Member</th><th>Issued</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for t in recent_transactions %}
+            <tr>
+                <td>{{ t.book.title }}</td>
+                <td>{{ t.member.name }}</td>
+                <td>{{ t.issue_date }}</td>
+                <td>
+                    {% if t.is_returned %}<span class="badge badge-ontime">Returned</span>
+                    {% elif t.is_overdue %}<span class="badge badge-overdue">Overdue</span>
+                    {% else %}<span class="badge bg-primary">On loan</span>{% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <a href="/admin/" class="btn btn-brand mt-2"><i class="fa-solid fa-gear"></i> Full Django Admin</a>
+</div>
+{% endblock %}

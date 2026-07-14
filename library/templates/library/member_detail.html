@@ -1,0 +1,39 @@
+{% extends "library/base.html" %}
+{% block title %}{{ member.name }}{% endblock %}
+{% block content %}
+<div class="card p-4 mb-4">
+    <h3>{{ member.name }}</h3>
+    <p class="text-muted mb-1">{{ member.email }} &middot; {{ member.phone|default:"No phone" }}</p>
+    <p>Member since {{ member.membership_date|date:"d M Y" }}</p>
+    <p>Outstanding fine: <strong>₹{{ member.outstanding_fine }}</strong></p>
+    <div class="d-flex gap-2">
+        <a href="{% url 'library:member_edit' member.pk %}" class="btn btn-outline-secondary">Edit</a>
+        <a href="{% url 'library:member_list' %}" class="btn btn-outline-dark">Back to list</a>
+    </div>
+</div>
+
+<h5>Loan History</h5>
+<div class="card p-3">
+<table class="table">
+    <thead><tr><th>Book</th><th>Issued</th><th>Due</th><th>Returned</th><th>Fine</th><th>Status</th></tr></thead>
+    <tbody>
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t.book.title }}</td>
+            <td>{{ t.issue_date }}</td>
+            <td>{{ t.due_date }}</td>
+            <td>{{ t.returned_date|default:"—" }}</td>
+            <td>₹{{ t.fine_amount }}</td>
+            <td>
+                {% if t.is_returned %}<span class="badge badge-ontime">Returned</span>
+                {% elif t.is_overdue %}<span class="badge badge-overdue">Overdue</span>
+                {% else %}<span class="badge bg-primary">On loan</span>{% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-muted">No transactions yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

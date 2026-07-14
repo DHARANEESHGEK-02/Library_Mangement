@@ -1,0 +1,19 @@
+{% extends "library/base.html" %}
+{% block title %}Return Book{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:550px;margin:auto;">
+    <h4 class="mb-3"><i class="fa-solid fa-right-from-bracket"></i> Return a Book</h4>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-brand">Return Book</button>
+    </form>
+    <p class="text-muted mt-3 mb-0"><small>Fine: ₹5/day after the 14-day loan period, capped at ₹500 per book.</small></p>
+</div>
+{% endblock %}
